@@ -7,9 +7,13 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+app.get("/", (req, res) => {
+  res.send("hello world");
+});
+
 (async function fun() {
   const url =
-    "mongodb+srv://khizarali:khizar24@cluster0.hod0c.mongodb.net/todos?retryWrites=true&w=majority&appName=Cluster0";
+    "mongodb+srv://khizarali:khizar24*@cluster0.hod0c.mongodb.net/todos?retryWrites=true&w=majority&appName=Cluster0";
   const con = await mongo.MongoClient.connect(url);
   const db = con.db("todos");
 
