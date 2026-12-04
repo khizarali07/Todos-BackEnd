@@ -2,6 +2,8 @@
 
 This repository contains the backend for the Todos List project. The React frontend is maintained separately in the Todos-FrontEnd repository.
 
+Production API: [Todos backend on Vercel](https://todos-back-end.vercel.app). The frontend is [Todos frontend](https://todos-black-delta.vercel.app).
+
 ## Features
 
 - Create tasks with a task name, date, and completion state.
@@ -26,7 +28,7 @@ Node.js, Express, and MongoDB.
 
 ## Current status
 
-The server currently reads its MongoDB connection string from the source file. Move it to a server environment variable and rotate the existing credential before running or deploying this API. The create, complete, and delete routes do not currently send responses, so those operations can leave clients waiting. Tasks are identified by task text or date rather than a unique ID. Treat this as a learning project; full API behavior has not been verified against a database.
+The Vercel deployment's root endpoint responds, but full task operations have not been verified against MongoDB. The server currently reads its MongoDB connection string from source; rotate that credential and move the new value to an environment variable. The create, complete, and delete routes do not currently send responses, so those operations can leave clients waiting. Tasks are identified by task text or date rather than a unique ID. Treat this as a learning project.
 
 ## Local setup
 
@@ -34,4 +36,4 @@ Install the dependencies in this folder, configure a private MongoDB connection 
 
 ## Deployment
 
-A free personal demo can use a serverless or small Node.js host with MongoDB Atlas Free. Fix the response handling and move secrets to environment variables before deploying. Free services can have usage limits and cold starts.
+This API is deployed on Vercel. Fix response handling, move the database credential to a server environment variable, and use unique task IDs before relying on task operations. Free services can have usage limits and cold starts.
